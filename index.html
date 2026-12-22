@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cidade do GitHub</title>
+<meta name="description" content="Digite um usuário do GitHub e veja cada projeto virar um prédio em 3D.">
+<meta name="theme-color" content="#080d18">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-DMUMbakyPffSnql8XgUOiWKLXyTzINB6e9E0l4EGHiI='; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="palco"><canvas id="cena" aria-label="Cidade em 3D. Use a lista de projetos para navegar pelo teclado." role="img"></canvas><div id="nomes" aria-hidden="true"></div></div>
+
+<header>
+  <h1>Cidade do GitHub</h1>
+  <form id="formulario" role="search">
+    <label for="usuario">Usuário do GitHub</label>
+    <div><input id="usuario" name="u" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="ex.: torvalds"><button id="buscar">Construir</button></div>
+  </form>
+  <p id="aviso" role="status" hidden></p>
+</header>
+
+<section id="ficha" aria-label="Resumo da cidade" hidden>
+  <h2 id="nome"></h2>
+  <p><a id="perfil" target="_blank" rel="noopener"></a> <span id="resumo"></span></p>
+  <ul id="linguagens" aria-label="Linguagens"></ul>
+  <div id="acoes"><button id="foto" type="button">Baixar imagem</button><button id="copiar" type="button">Copiar link</button></div>
+</section>
+
+<details id="projetos" open hidden><summary>Projetos</summary><ol id="lista"></ol></details>
+
+<aside id="detalhe" aria-label="Projeto escolhido" hidden>
+  <button id="fechar" type="button" aria-label="Fechar e ver a cidade toda">✕</button>
+  <h2 id="d-nome"></h2>
+  <p id="d-descricao"></p>
+  <dl><div><dt>Linguagem</dt><dd id="d-linguagem"></dd></div><div><dt>Tamanho</dt><dd id="d-tamanho"></dd></div><div><dt>Última atividade</dt><dd id="d-atualizado"></dd></div><div><dt>Estrelas</dt><dd id="d-estrelas"></dd></div></dl>
+  <nav><a id="d-site" target="_blank" rel="noopener noreferrer">Abrir site</a><a id="d-codigo" target="_blank" rel="noopener">Ver código</a></nav>
+</aside>
+
+<footer>Altura: tamanho do projeto <i>·</i> Cor: linguagem <i>·</i> Janelas acesas: atividade recente <i>·</i> Feixe de luz: estrelas</footer>
+</body>
+</html>

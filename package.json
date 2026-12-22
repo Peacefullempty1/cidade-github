@@ -1,0 +1,1 @@
+{"name":"cidade-github","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node servidor.js","test":"node --test testes/"}}
